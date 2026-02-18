@@ -1,0 +1,56 @@
+﻿@page "/students"
+@rendermode InteractiveServer
+@inject BlazorApp1.Services.StudentService studentService;
+
+<h3>Student</h3>
+
+<h3>Student Management</h3>
+
+<input placeholder="Name" @bind="newStudent.Name" />
+<input placeholder="Course" @bind="newStudent.Course" />
+<button @onclick="AddStudent">Add</button>
+<hr />
+
+<h4>Student List</h4>
+@if(students.Count == 0)
+{
+    <p>No students found.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Course</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in students)
+            {
+                <tr>
+                    <td>@student.Id</td>
+                    <td>@student.Name</td>
+                    <td>@student.Course</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    List<BlazorApp1.Models.Student> students = new();
+    Models.Student newStudent = new();
+    protected override void OnInitialized()
+    {
+        students = studentService.GetStudents();
+    }
+
+    void AddStudent()
+    {
+        Console.WriteLine("Called");
+        studentService.AddStudent(newStudent);
+        newStudent = new BlazorApp1.Models.Student();
+    }
+}

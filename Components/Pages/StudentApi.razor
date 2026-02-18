@@ -1,0 +1,44 @@
+﻿@page "/studentsapi"
+@rendermode InteractiveServer
+
+@inject BlazorApp1.Services.StudentApiService apiService;
+<h3>StudentApi Demo</h3>
+
+
+@if (students.Count == 0)
+{
+    <h4>Loading Students....</h4>
+}
+else
+{
+    <table class="table" border="1">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Department</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var student in students)
+            {
+                <tr>
+                    <td>@student.Id</td>
+                    <td>@student.StudentName</td>
+                    <td>@student.Department</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+@code {
+    List<BlazorApp1.Models.StudentApi> students = new();
+   // BlazorApp1.Models.StudentApi student = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        students = await apiService.GetStudents();
+        Console.WriteLine(students.Count);
+    }
+
+}
